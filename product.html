@@ -3,188 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Camico | Products</title>
-  <link rel="stylesheet" href="bootstrap-5.3.7-dist/bootstrap-5.3.7-dist/css/bootstrap.min.css"/>
+  <title>Shophub | Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
   <style>
-    .product-card:hover {
-      transform: scale(1.02);
-      transition: 0.3s ease;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+    :root {
+      --cream: #f7edd7;
+      --card: #fff7ea;
+      --yellow: #f9be07;
+      --text: #111111;
+      --muted: #6f6b60;
+      --stroke: #f0e4cd;
     }
 
-    .hero-banner {
-      background: url('images/fabric.jpeg') center center/cover no-repeat;
-      height: 50vh;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Manrope', sans-serif;
+      background: radial-gradient(circle at center bottom, #f5a85e 0, #f7ddbf 40%, #f6ead3 100%);
+      color: var(--text);
+      padding: 2.5rem 1rem;
+    }
+
+    .shop-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 2px solid #f3ead6;
+      border-radius: 2rem;
+      background: linear-gradient(145deg, #f9f1dd, #f6ead5);
+      box-shadow: 0 18px 45px rgba(197, 127, 35, 0.2);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: white;
-      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .2rem .4rem 1.2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+
+    .dot-icon,
+    .circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #f4e9d1;
+      border: 1px solid var(--stroke);
+      color: #222;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      opacity: .85;
+    }
+
+    .nav-links a.active {
+      color: #f08f00;
+      opacity: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      font-weight: 700;
+    }
+
+    .price-tag {
+      letter-spacing: .2px;
+      font-size: .95rem;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 2rem;
+      background: linear-gradient(180deg, #f8c30d, #f7b902);
+      padding: 1.8rem 1.8rem 2.2rem;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+    }
+
+    .hero::before {
+      width: 420px;
+      height: 420px;
+      top: -260px;
+      left: -140px;
+    }
+
+    .hero::after {
+      width: 560px;
+      height: 560px;
+      right: -180px;
+      top: -330px;
+    }
+
+    .hero-head {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      margin-bottom: 1.35rem;
+      color: #171717;
+    }
+
+    .breadcrumb {
+      font-size: .78rem;
+      color: rgba(20, 20, 20, .66);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      text-align: center;
+      margin: 0;
+      font-size: 2.8rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .hero-controls {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    select {
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 20, .25);
+      background: #fff3d0;
+      font-size: .78rem;
+      padding: .38rem .7rem;
+      font-family: inherit;
+    }
+
+    .product-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .product-card {
+      background: linear-gradient(165deg, #fffaf2, #fef4e7 75%);
+      border-radius: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow: 0 14px 24px rgba(161, 109, 35, 0.18);
+      padding: .9rem;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 24px rgba(120, 82, 25, 0.22);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      color: #2d2d2d;
+      font-size: .72rem;
+      margin-bottom: .65rem;
+    }
+
+    .image-wrap {
+      border-radius: 1.15rem;
+      background: linear-gradient(120deg, #ff8f00, #ffd500 55%, #f36500);
+      padding: .45rem;
+      margin-bottom: .75rem;
+      height: 165px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .image-wrap.blue {
+      background: linear-gradient(120deg, #0fbf80, #17d6a3 35%, #ffd400);
+    }
+
+    .image-wrap.violet {
+      background: linear-gradient(120deg, #4332c7, #5a53dd 45%, #ffd100);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: .9rem;
+      transform: scale(1.02);
+    }
+
+    .product-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #38307e;
+    }
+
+    .product-price {
+      margin: .25rem 0 0;
+      text-align: center;
+      font-size: 1.05rem;
+      color: #444;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .hero-head {
+        grid-template-columns: 1fr;
+        gap: .7rem;
+        text-align: center;
+      }
+
+      .hero-controls {
+        justify-self: center;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 1rem .5rem; }
+      .shop-shell { padding: 1rem; border-radius: 1.2rem; }
+      .nav-links { gap: .9rem; flex-wrap: wrap; justify-content: center; }
+      .product-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header/Navbar -->
-  <header class="p-3 border-bottom bg-dark">
-    <div class="container">
-      <div class="d-flex flex-wrap align-items-center justify-content-between">
-        <a href="index.html" class="navbar-brand d-flex align-items-center text-white text-decoration-none">
-          <i class="bi bi-bag-heart fs-4 me-2"></i>
-          <strong>Camico</strong>
-        </a>
-        <ul class="nav">
-          <li><a href="index.html" class="nav-link text-white">Home</a></li>
-          <li><a href="product.html" class="nav-link text-white">Products</a></li>
-          <li><a href="cart.html" class="nav-link text-white">Cart</a></li>
-        </ul>
+  <main class="shop-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot-icon"><i class="bi bi-three-dots"></i></span>
+        shophub
       </div>
-    </div>
-  </header>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="product.html" class="active">Shop</a>
+        <a href="cart.html">Blog</a>
+        <a href="Contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="price-tag">$239:00</span>
+        <span class="circle-btn"><i class="bi bi-bag-fill"></i></span>
+      </div>
+    </header>
 
-  <!-- Hero Banner -->
-  <section class="hero-banner text-center">
-    <h1 class="display-4 fw-bold">Explore Our Jerseys</h1>
-  </section>
-
-  <!-- Product Filter/Search -->
-  <section class="py-4">
-    <div class="container">
-      <div class="row mb-4">
-        <div class="col-md-6">
-          <input type="text" class="form-control" placeholder="Search jerseys...">
-        </div>
-        <div class="col-md-6 text-md-end mt-2 mt-md-0">
-          <select class="form-select w-auto d-inline-block">
-            <option selected>Sort by</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="new">Newest</option>
+    <section class="hero">
+      <div class="hero-head">
+        <div class="breadcrumb">Home / <strong>Product</strong></div>
+        <h1 class="hero-title">Shop</h1>
+        <div class="hero-controls">
+          <span>Showing 1-12 of 36 results</span>
+          <select aria-label="Sort products">
+            <option>Default sorting</option>
+            <option>Price low to high</option>
+            <option>Price high to low</option>
+            <option>Newest first</option>
           </select>
         </div>
       </div>
 
-      <!-- Product Grid -->
-       <div class="row g-4">
-  <!-- Product Card Template -->
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/1f069354-0cfd-4757-8e51-aa81dfaec1f2.jpeg" class="card-img-top" alt="Single Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Single Jersey</h5>
-        <p class="card-text">$29.99</p>
-        <button class="btn btn-primary add-to-cart" data-name="Single Jersey" data-price="29.99">Add to Cart</button>
-      </div>
-    </div>
-  </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap"><img src="images/1f069354-0cfd-4757-8e51-aa81dfaec1f2.jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
 
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/dac4ab2e-5816-445b-a594-a3f5a8da29e6.jpeg" class="card-img-top" alt="Stretch Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Stretch Jersey</h5>
-        <p class="card-text">$49.99</p>
-        <button class="btn btn-primary add-to-cart" data-name="Stretch Jersey" data-price="49.99">Add to Cart</button>
-      </div>
-    </div>
-  </div>
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap violet"><img src="images/dac4ab2e-5816-445b-a594-a3f5a8da29e6.jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
 
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/sublimation jersey degsin order now 01872533898.jpeg" class="card-img-top" alt="Interlock Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Interlock Jersey</h5>
-        <p class="card-text">$19.99</p>
-        <button class="btn btn-primary add-to-cart" data-name="Interlock Jersey" data-price="19.99">Add to Cart</button>
-      </div>
-    </div>
-  </div>
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap blue"><img src="images/sublimation jersey degsin order now 01872533898.jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
 
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/download (28).jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap blue"><img src="images/download (28).jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
 
-  
-   <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/Concept Kit - Japan - Ke_ Narts.jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/Brooks RUN VISIBLE SHORT SLEEVE 2_0 - Sports….jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/Just to display the Company Logo.jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/Want to make a jersey with an attractive and….jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card product-card h-100 text-center">
-      <img src="images/大きいサイズメンズ デジタル柄 コントラストカラー Vネック 半袖 カジュアルTシャツ マルチカラー….jpeg" class="card-img-top" alt="Classic Red Jersey" style="height: 200px; object-fit: cover;">
-      <div class="card-body">
-        <h5 class="card-title">Classic Red Jersey</h5>
-        <p class="card-text">$25.00</p>
-        <button class="btn btn-primary add-to-cart" data-name="Classic Red Jersey" data-price="25.00">Add to Cart</button>
-      </div>
-    </div>
-  </div>
-</div>
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap"><img src="images/Concept Kit - Japan - Ke_ Narts.jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
 
-      
-       
-      
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer text-white text-center py-4 mt-5 bg-dark">
-    <div class="container">
-      <p class="mb-2">&copy; 2025 Camico. All rights reserved.</p>
-      <div class="d-flex justify-content-center gap-3">
-        <a href="#" class="text-white fs-4" title="Facebook"><i class="bi bi-facebook"></i></a>
-        <a href="#" class="text-white fs-4" title="Instagram"><i class="bi bi-instagram"></i></a>
-        <a href="#" class="text-white fs-4" title="Twitter"><i class="bi bi-twitter-x"></i></a>
-        <a href="#" class="text-white fs-4" title="YouTube"><i class="bi bi-youtube"></i></a>
+        <article class="product-card">
+          <div class="card-meta"><i class="bi bi-record-circle"></i><i class="bi bi-bag-fill"></i></div>
+          <div class="image-wrap violet"><img src="images/Brooks RUN VISIBLE SHORT SLEEVE 2_0 - Sports….jpeg" alt="Popular Shoe Trends product"></div>
+          <h2 class="product-title">Popular Shoe Trends</h2>
+          <p class="product-price">$236.00</p>
+        </article>
       </div>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </section>
+  </main>
 </body>
 </html>
